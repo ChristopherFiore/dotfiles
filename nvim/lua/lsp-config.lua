@@ -1,20 +1,20 @@
-local lsp = require('lspconfig')
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
-
-local servers = { 
+local servers = {
     'clangd',
     'hls',
     'pyright',
     'html',
     'ts_ls',
     'gopls',
-    'omnisharp'
+    'omnisharp',
+    'docker_language_server',
 }
 
 for _, server in ipairs(servers) do
-    lsp[server].setup {
+    vim.lsp.config(server, {
         capabilities = capabilities,
-    }
+    })
+    vim.lsp.enable(server)
 end
 
 -- Global mappings.
